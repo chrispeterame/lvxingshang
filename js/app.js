@@ -4,6 +4,18 @@ let shortestPath = null;
 let shortestDistance = Infinity;
 const MAX_NODES = 6;
 
+const gradientBackgrounds = {
+    beijing: ['#ffecd2', '#fcb69f'],
+    shanghai: ['#a8edea', '#fed6e3'],
+    china: ['#667eea', '#764ba2'],
+    campus: ['#d4fc79', '#96e6a1'],
+    scenic: ['#f093fb', '#f5576c'],
+    guangzhou: ['#4facfe', '#00f2fe'],
+    chengdu: ['#43e97b', '#38f9d7'],
+    hangzhou: ['#fa709a', '#fee140'],
+    xian: ['#ffecd2', '#fcb69f']
+};
+
 const canvas = document.getElementById('mapCanvas');
 const ctx = canvas.getContext('2d');
 const mapSelector = document.getElementById('mapSelector');
@@ -62,11 +74,19 @@ function drawEmptyCanvas() {
     ctx.fillText('请从左侧选择一张地图', canvas.width / 2, canvas.height / 2);
 }
 
+function drawGradientBackground(mapId) {
+    const colors = gradientBackgrounds[mapId] || ['#f5f5f5', '#e0e0e0'];
+    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, colors[0]);
+    gradient.addColorStop(1, colors[1]);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
 function drawMap() {
     if (!currentMap) return;
     
-    ctx.fillStyle = currentMap.background;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawGradientBackground(currentMap.id);
     
     drawGrid();
     
@@ -416,7 +436,8 @@ function displayResult() {
         }
     }
     
-    totalDistanceSpan.textContent = shortestDistance.toFixed(2) + ' 单位';
+    const distanceInKm = (shortestDistance / 50).toFixed(2);
+    totalDistanceSpan.textContent = distanceInKm + ' 千米';
 }
 
 function resetSelection() {
