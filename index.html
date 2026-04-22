@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行商问题求解器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>旅行商问题求解器</h1>
+            <p class="subtitle">选择地图上的节点，找出最短路径</p>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="control-panel">
+                    <h2>地图选择</h2>
+                    <div class="map-selector" id="mapSelector"></div>
+
+                    <h2>已选节点 (最多6个)</h2>
+                    <div class="selected-nodes" id="selectedNodes">
+                        <p class="empty-message">请点击地图上的节点进行选择</p>
+                    </div>
+
+                    <h2>节点间距离</h2>
+                    <div class="distance-matrix" id="distanceMatrix">
+                        <p class="empty-message">选择至少2个节点后显示距离</p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="calculateBtn" disabled>计算最短路径</button>
+                        <button id="resetBtn">重置选择</button>
+                    </div>
+                </div>
+
+                <div class="result-panel" id="resultPanel" style="display: none;">
+                    <h2>计算结果</h2>
+                    <div class="result-info">
+                        <p><strong>最短路径:</strong></p>
+                        <div class="path-display" id="pathDisplay"></div>
+                        <p><strong>总距离:</strong> <span id="totalDistance"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div class="map-wrapper">
+                    <canvas id="mapCanvas" width="800" height="600"></canvas>
+                    <div class="map-info">
+                        <h3 id="mapTitle">请选择一张地图</h3>
+                        <p id="mapDescription">从左侧选择一张地图开始</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>提示: 点击地图上的节点进行选择，最多选择6个节点。使用穷举法计算最短路径（6个节点需要720次计算）。</p>
+        </footer>
+    </div>
+
+    <script src="js/map-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

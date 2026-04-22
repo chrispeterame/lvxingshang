@@ -1,0 +1,102 @@
+const maps = [
+    {
+        id: 'beijing',
+        name: '北京景点',
+        description: '北京市著名旅游景点分布图',
+        nodes: [
+            { id: 1, name: '天安门广场', x: 400, y: 280, color: '#e74c3c' },
+            { id: 2, name: '故宫博物院', x: 400, y: 200, color: '#e74c3c' },
+            { id: 3, name: '颐和园', x: 200, y: 150, color: '#3498db' },
+            { id: 4, name: '天坛公园', x: 500, y: 380, color: '#27ae60' },
+            { id: 5, name: '八达岭长城', x: 150, y: 80, color: '#f39c12' },
+            { id: 6, name: '鸟巢体育场', x: 650, y: 180, color: '#9b59b6' },
+            { id: 7, name: '水立方', x: 620, y: 220, color: '#1abc9c' },
+            { id: 8, name: '圆明园', x: 180, y: 180, color: '#e67e22' },
+            { id: 9, name: '雍和宫', x: 380, y: 120, color: '#c0392b' },
+            { id: 10, name: '南锣鼓巷', x: 350, y: 320, color: '#8e44ad' }
+        ],
+        background: '#f5f5dc'
+    },
+    {
+        id: 'shanghai',
+        name: '上海商圈',
+        description: '上海市主要商业圈分布图',
+        nodes: [
+            { id: 1, name: '南京路步行街', x: 500, y: 250, color: '#e74c3c' },
+            { id: 2, name: '外滩', x: 550, y: 280, color: '#3498db' },
+            { id: 3, name: '陆家嘴', x: 600, y: 280, color: '#27ae60' },
+            { id: 4, name: '豫园', x: 450, y: 350, color: '#f39c12' },
+            { id: 5, name: '淮海路', x: 400, y: 250, color: '#9b59b6' },
+            { id: 6, name: '静安寺', x: 350, y: 200, color: '#1abc9c' },
+            { id: 7, name: '徐家汇', x: 300, y: 350, color: '#e67e22' },
+            { id: 8, name: '五角场', x: 450, y: 150, color: '#c0392b' },
+            { id: 9, name: '人民广场', x: 450, y: 250, color: '#8e44ad' },
+            { id: 10, name: '迪士尼乐园', x: 650, y: 450, color: '#e91e63' }
+        ],
+        background: '#e8f4f8'
+    },
+    {
+        id: 'china',
+        name: '中国城市',
+        description: '中国主要城市分布图',
+        nodes: [
+            { id: 1, name: '北京', x: 580, y: 180, color: '#e74c3c' },
+            { id: 2, name: '上海', x: 650, y: 280, color: '#3498db' },
+            { id: 3, name: '广州', x: 580, y: 450, color: '#27ae60' },
+            { id: 4, name: '深圳', x: 550, y: 480, color: '#f39c12' },
+            { id: 5, name: '成都', x: 400, y: 320, color: '#9b59b6' },
+            { id: 6, name: '杭州', x: 620, y: 300, color: '#1abc9c' },
+            { id: 7, name: '武汉', x: 520, y: 320, color: '#e67e22' },
+            { id: 8, name: '西安', x: 480, y: 250, color: '#c0392b' },
+            { id: 9, name: '南京', x: 580, y: 290, color: '#8e44ad' },
+            { id: 10, name: '重庆', x: 420, y: 350, color: '#e91e63' },
+            { id: 11, name: '天津', x: 600, y: 190, color: '#00bcd4' },
+            { id: 12, name: '苏州', x: 630, y: 285, color: '#ff5722' }
+        ],
+        background: '#f0f8ff'
+    },
+    {
+        id: 'campus',
+        name: '大学校园',
+        description: '某大学校园景点分布图',
+        nodes: [
+            { id: 1, name: '校门', x: 400, y: 520, color: '#e74c3c' },
+            { id: 2, name: '图书馆', x: 400, y: 300, color: '#3498db' },
+            { id: 3, name: '教学楼A', x: 250, y: 350, color: '#27ae60' },
+            { id: 4, name: '教学楼B', x: 550, y: 350, color: '#f39c12' },
+            { id: 5, name: '实验楼', x: 200, y: 200, color: '#9b59b6' },
+            { id: 6, name: '体育馆', x: 600, y: 200, color: '#1abc9c' },
+            { id: 7, name: '食堂', x: 300, y: 450, color: '#e67e22' },
+            { id: 8, name: '宿舍区', x: 550, y: 450, color: '#c0392b' },
+            { id: 9, name: '行政楼', x: 400, y: 150, color: '#8e44ad' },
+            { id: 10, name: '后花园', x: 150, y: 400, color: '#e91e63' }
+        ],
+        background: '#e8f5e9'
+    },
+    {
+        id: 'scenic',
+        name: '旅游景区',
+        description: '某著名旅游景区景点分布图',
+        nodes: [
+            { id: 1, name: '游客中心', x: 400, y: 500, color: '#e74c3c' },
+            { id: 2, name: '主峰观景台', x: 400, y: 100, color: '#3498db' },
+            { id: 3, name: '瀑布景区', x: 200, y: 300, color: '#27ae60' },
+            { id: 4, name: '古寺庙', x: 600, y: 250, color: '#f39c12' },
+            { id: 5, name: '森林栈道', x: 150, y: 200, color: '#9b59b6' },
+            { id: 6, name: '湖泊景区', x: 500, y: 400, color: '#1abc9c' },
+            { id: 7, name: '缆车起点', x: 350, y: 350, color: '#e67e22' },
+            { id: 8, name: '缆车终点', x: 380, y: 150, color: '#c0392b' },
+            { id: 9, name: '野餐区', x: 250, y: 450, color: '#8e44ad' },
+            { id: 10, name: '纪念品商店', x: 450, y: 500, color: '#e91e63' },
+            { id: 11, name: '第二观景台', x: 300, y: 200, color: '#00bcd4' },
+            { id: 12, name: '温泉区', x: 650, y: 400, color: '#ff5722' }
+        ],
+        background: '#fff3e0'
+    }
+];
+
+function getDistance(node1, node2) {
+    const dx = node1.x - node2.x;
+    const dy = node1.y - node2.y;
+    return Math.sqrt(dx * dx + dy * dy);
+}
