@@ -4,6 +4,21 @@ let shortestPath = null;
 let shortestDistance = Infinity;
 const MAX_NODES = 6;
 
+const backgroundImageCache = {};
+const landmarkImageCache = {};
+
+function loadImage(url, cache) {
+    if (cache[url]) {
+        return cache[url];
+    }
+    
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = url;
+    cache[url] = img;
+    return img;
+}
+
 const canvas = document.getElementById('mapCanvas');
 const ctx = canvas.getContext('2d');
 const mapSelector = document.getElementById('mapSelector');
@@ -65,8 +80,44 @@ function drawEmptyCanvas() {
 function drawMap() {
     if (!currentMap) return;
     
-    ctx.fillStyle = currentMap.background;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (currentMap.backgroundImage) {
+        const img = loadImage(currentMap.backgroundImage, backgroundImageCache);
+        if (img.complete && img.naturalWidth > 0) {
+            const aspectRatio = img.naturalWidth / img.naturalHeight;
+            const canvasRatio = canvas.width / canvas.height;
+            
+            let drawWidth, drawHeight, offsetX, offsetY;
+            
+            if (aspectRatio > canvasRatio) {
+                drawWidth = canvas.width;
+                drawHeight = canvas.width / aspectRatio;
+                offsetX = 0;
+                offsetY = (canvas.height - drawHeight) / 2;
+            } else {
+                drawHeight = canvas.height;
+                drawWidth = canvas.height * aspectRatio;
+                offsetX = (canvas.width - drawWidth) / 2;
+                offsetY = 0;
+            }
+            
+            ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+            
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        } else {
+            ctx.fillStyle = currentMap.background;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            img.onload = () => {
+                if (currentMap && currentMap.backgroundImage === img.src) {
+                    drawMap();
+                }
+            };
+        }
+    } else {
+        ctx.fillStyle = currentMap.background;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
     
     drawGrid();
     
