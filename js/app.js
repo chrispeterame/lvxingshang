@@ -527,7 +527,7 @@ function updateDistanceMatrix() {
     html += '</tr></thead><tbody>';
     
     selectedNodes.forEach((node1, i) => {
-        html += `<tr><th>${node.id}</th>`;
+        html += `<tr><th>${node1.id}</th>`;
         selectedNodes.forEach((node2, j) => {
             if (i === j) {
                 html += '<td class="diagonal">-</td>';
