@@ -118,9 +118,928 @@ function drawGrid() {
     }
 }
 
+function drawIcon(node, radius) {
+    const icon = node.icon || 'building';
+    const x = node.x;
+    const y = node.y;
+    const size = radius * 0.9;
+    
+    ctx.save();
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    
+    switch (icon) {
+        case 'palace':
+            drawPalaceIcon(x, y, size);
+            break;
+        case 'temple':
+            drawTempleIcon(x, y, size);
+            break;
+        case 'tower':
+            drawTowerIcon(x, y, size);
+            break;
+        case 'gate':
+            drawGateIcon(x, y, size);
+            break;
+        case 'mountain':
+        case 'mountain_scenic':
+        case 'li_mountain':
+            drawMountainIcon(x, y, size);
+            break;
+        case 'lake':
+        case 'lake_area':
+        case 'west_lake':
+            drawLakeIcon(x, y, size);
+            break;
+        case 'waterfall':
+        case 'waterfall_view':
+            drawWaterfallIcon(x, y, size);
+            break;
+        case 'forest':
+        case 'forest_path':
+            drawForestIcon(x, y, size);
+            break;
+        case 'stadium':
+            drawStadiumIcon(x, y, size);
+            break;
+        case 'mall':
+        case 'business_district':
+        case 'financial_center':
+        case 'new_city':
+        case 'new_district':
+        case 'qianjiang_new_city':
+            drawMallIcon(x, y, size);
+            break;
+        case 'museum':
+        case 'shaanxi_history_museum':
+            drawMuseumIcon(x, y, size);
+            break;
+        case 'library':
+            drawLibraryIcon(x, y, size);
+            break;
+        case 'building':
+        case 'admin':
+            drawBuildingIcon(x, y, size);
+            break;
+        case 'lab':
+            drawLabIcon(x, y, size);
+            break;
+        case 'gym':
+        case 'sports_center':
+            drawGymIcon(x, y, size);
+            break;
+        case 'dorm':
+            drawDormIcon(x, y, size);
+            break;
+        case 'canteen':
+            drawCanteenIcon(x, y, size);
+            break;
+        case 'park':
+        case 'garden':
+        case 'garden_ruins':
+        case 'traditional_garden':
+        case 'song_city':
+        case 'tang_paradise':
+            drawParkIcon(x, y, size);
+            break;
+        case 'wall':
+        case 'xian_city_wall':
+            drawWallIcon(x, y, size);
+            break;
+        case 'pagoda':
+        case 'leifeng_pagoda':
+        case 'giant_wild_goose_pagoda':
+        case 'small_wild_goose_pagoda':
+            drawPagodaIcon(x, y, size);
+            break;
+        case 'square':
+            drawSquareIcon(x, y, size);
+            break;
+        case 'street':
+        case 'alley':
+        case 'old_street':
+        case 'pedestrian_street':
+        case 'hefang_street':
+        case 'muslim_street':
+            drawStreetIcon(x, y, size);
+            break;
+        case 'station':
+            drawStationIcon(x, y, size);
+            break;
+        case 'cable_car':
+            drawCableCarIcon(x, y, size);
+            break;
+        case 'picnic':
+            drawPicnicIcon(x, y, size);
+            break;
+        case 'souvenir':
+            drawSouvenirIcon(x, y, size);
+            break;
+        case 'hot_spring':
+        case 'hot_spring_area':
+            drawHotSpringIcon(x, y, size);
+            break;
+        case 'visitor_center':
+            drawVisitorCenterIcon(x, y, size);
+            break;
+        case 'pavilion':
+            drawPavilionIcon(x, y, size);
+            break;
+        case 'city':
+            drawCityIcon(x, y, size);
+            break;
+        case 'panda':
+            drawPandaIcon(x, y, size);
+            break;
+        case 'memorial_hall':
+            drawMemorialHallIcon(x, y, size);
+            break;
+        case 'tea_garden':
+        case 'longjing_tea_garden':
+            drawTeaGardenIcon(x, y, size);
+            break;
+        case 'bridge':
+        case 'broken_bridge':
+            drawBridgeIcon(x, y, size);
+            break;
+        case 'levee':
+        case 'sudi':
+            drawLeveeIcon(x, y, size);
+            break;
+        case 'terra_cotta':
+        case 'warriors':
+            drawTerraCottaIcon(x, y, size);
+            break;
+        case 'hot_pot':
+            drawHotPotIcon(x, y, size);
+            break;
+        case 'lamasery':
+        case 'buddhist_temple':
+        case 'lingyin_temple':
+            drawLamaseryIcon(x, y, size);
+            break;
+        case 'bund':
+            drawBundIcon(x, y, size);
+            break;
+        case 'disney':
+            drawDisneyIcon(x, y, size);
+            break;
+        case 'canton_tower':
+            drawCantonTowerIcon(x, y, size);
+            break;
+        case 'ancestral_hall':
+            drawAncestralHallIcon(x, y, size);
+            break;
+        case 'island':
+            drawIslandIcon(x, y, size);
+            break;
+        case 'resort':
+            drawResortIcon(x, y, size);
+            break;
+        case 'zoo':
+            drawZooIcon(x, y, size);
+            break;
+        case 'ancient_town':
+            drawAncientTownIcon(x, y, size);
+            break;
+        case 'canal':
+            drawCanalIcon(x, y, size);
+            break;
+        case 'historic_site':
+        case 'temple_ruins':
+            drawHistoricSiteIcon(x, y, size);
+            break;
+        case 'feilai_feng':
+            drawFeilaiFengIcon(x, y, size);
+            break;
+        case 'huaqing_pool':
+            drawHuaqingPoolIcon(x, y, size);
+            break;
+        case 'bell_tower':
+            drawBellTowerIcon(x, y, size);
+            break;
+        case 'drum_tower':
+            drawDrumTowerIcon(x, y, size);
+            break;
+        default:
+            drawBuildingIcon(x, y, size);
+    }
+    
+    ctx.restore();
+}
+
+function drawPalaceIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.5, y + size * 0.4);
+    ctx.lineTo(x - size * 0.5, y - size * 0.1);
+    ctx.lineTo(x, y - size * 0.5);
+    ctx.lineTo(x + size * 0.5, y - size * 0.1);
+    ctx.lineTo(x + size * 0.5, y + size * 0.4);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.15, y + size * 0.1, size * 0.3, size * 0.3);
+    ctx.stroke();
+}
+
+function drawTempleIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.5);
+    ctx.lineTo(x - size * 0.5, y - size * 0.1);
+    ctx.lineTo(x - size * 0.5, y + size * 0.4);
+    ctx.lineTo(x + size * 0.5, y + size * 0.4);
+    ctx.lineTo(x + size * 0.5, y - size * 0.1);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.5);
+    ctx.lineTo(x - size * 0.6, y - size * 0.2);
+    ctx.moveTo(x, y - size * 0.5);
+    ctx.lineTo(x + size * 0.6, y - size * 0.2);
+    ctx.stroke();
+}
+
+function drawTowerIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.2, y - size * 0.5, size * 0.4, size * 0.9);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.7);
+    ctx.lineTo(x - size * 0.25, y - size * 0.5);
+    ctx.lineTo(x + size * 0.25, y - size * 0.5);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawGateIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.5, y - size * 0.3, size * 0.2, size * 0.7);
+    ctx.rect(x + size * 0.3, y - size * 0.3, size * 0.2, size * 0.7);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.5, y - size * 0.4, size, size * 0.15);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.arc(x, y - size * 0.4, size * 0.1, Math.PI, 0);
+    ctx.fill();
+}
+
+function drawMountainIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.5, y + size * 0.35);
+    ctx.lineTo(x, y - size * 0.45);
+    ctx.lineTo(x + size * 0.5, y + size * 0.35);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawLakeIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.1, size * 0.45, size * 0.25, 0, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function drawWaterfallIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.25, y - size * 0.3, size * 0.5, size * 0.6);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.15, y - size * 0.3);
+    ctx.lineTo(x - size * 0.15, y + size * 0.3);
+    ctx.moveTo(x, y - size * 0.3);
+    ctx.lineTo(x, y + size * 0.3);
+    ctx.moveTo(x + size * 0.15, y - size * 0.3);
+    ctx.lineTo(x + size * 0.15, y + size * 0.3);
+    ctx.stroke();
+}
+
+function drawForestIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.3, y + size * 0.4);
+    ctx.lineTo(x - size * 0.3, y + size * 0.1);
+    ctx.lineTo(x, y - size * 0.5);
+    ctx.lineTo(x + size * 0.3, y + size * 0.1);
+    ctx.lineTo(x + size * 0.3, y + size * 0.4);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.5, y + size * 0.4);
+    ctx.lineTo(x - size * 0.3, y + size * 0.1);
+    ctx.lineTo(x - size * 0.1, y + size * 0.4);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawStadiumIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, size * 0.5, size * 0.35, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.ellipse(x, y, size * 0.3, size * 0.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function drawMallIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.25, size * 0.6, size * 0.5);
+    ctx.fill();
+}
+
+function drawMuseumIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.4, y - size * 0.1, size * 0.8, size * 0.5);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.5, y - size * 0.1);
+    ctx.lineTo(x, y - size * 0.5);
+    ctx.lineTo(x + size * 0.5, y - size * 0.1);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawLibraryIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.35, size * 0.6, size * 0.7);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.2, y - size * 0.2, size * 0.4, size * 0.08);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.rect(x - size * 0.2, y, size * 0.4, size * 0.08);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.rect(x - size * 0.2, y + size * 0.2, size * 0.4, size * 0.08);
+    ctx.stroke();
+}
+
+function drawBuildingIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.35, size * 0.6, size * 0.7);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.1, y + size * 0.1, size * 0.2, size * 0.25);
+    ctx.stroke();
+}
+
+function drawLabIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.25, y - size * 0.25, size * 0.5, size * 0.5);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.25);
+    ctx.lineTo(x, y - size * 0.4);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.12, y - size * 0.1, size * 0.24, size * 0.2);
+    ctx.stroke();
+}
+
+function drawGymIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, size * 0.45, size * 0.3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.ellipse(x, y, size * 0.2, size * 0.12, 0, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+function drawDormIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.25, y - size * 0.3, size * 0.5, size * 0.6);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.15, y - size * 0.2, size * 0.1, size * 0.1);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.rect(x + size * 0.05, y - size * 0.2, size * 0.1, size * 0.1);
+    ctx.stroke();
+}
+
+function drawCanteenIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.1, size * 0.4, size * 0.3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.3, y - size * 0.1);
+    ctx.quadraticCurveTo(x, y - size * 0.4, x + size * 0.3, y - size * 0.1);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.arc(x, y + size * 0.1, size * 0.15, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+function drawParkIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.45);
+    ctx.bezierCurveTo(x - size * 0.45, y - size * 0.25, x - size * 0.45, y + size * 0.15, x - size * 0.15, y + size * 0.35);
+    ctx.lineTo(x + size * 0.15, y + size * 0.35);
+    ctx.bezierCurveTo(x + size * 0.45, y + size * 0.15, x + size * 0.45, y - size * 0.25, x, y - size * 0.45);
+    ctx.fill();
+}
+
+function drawWallIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.4, y - size * 0.2, size * 0.8, size * 0.5);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.35, y - size * 0.35, size * 0.15, size * 0.15);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.rect(x - size * 0.075, y - size * 0.35, size * 0.15, size * 0.15);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.rect(x + size * 0.2, y - size * 0.35, size * 0.15, size * 0.15);
+    ctx.fill();
+}
+
+function drawPagodaIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.4);
+    ctx.lineTo(x - size * 0.3, y - size * 0.1);
+    ctx.lineTo(x + size * 0.3, y - size * 0.1);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.1);
+    ctx.lineTo(x - size * 0.25, y + size * 0.2);
+    ctx.lineTo(x + size * 0.25, y + size * 0.2);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.4);
+    ctx.lineTo(x, y - size * 0.55);
+    ctx.stroke();
+}
+
+function drawSquareIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.35, y - size * 0.35, size * 0.7, size * 0.7);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.arc(x, y, size * 0.15, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+function drawStreetIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.4, y - size * 0.4);
+    ctx.lineTo(x + size * 0.4, y + size * 0.4);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.35, y - size * 0.35, size * 0.18, size * 0.18);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.rect(x + size * 0.17, y + size * 0.17, size * 0.18, size * 0.18);
+    ctx.fill();
+}
+
+function drawStationIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.25, size * 0.6, size * 0.5);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.15, y, size * 0.3, size * 0.25);
+    ctx.stroke();
+}
+
+function drawCableCarIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.3, y - size * 0.3);
+    ctx.lineTo(x + size * 0.3, y - size * 0.15);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.15, y - size * 0.1, size * 0.3, size * 0.25);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.3);
+    ctx.lineTo(x, y - size * 0.1);
+    ctx.stroke();
+}
+
+function drawPicnicIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.2, size * 0.4, size * 0.15, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.1, y + size * 0.2);
+    ctx.lineTo(x - size * 0.15, y - size * 0.2);
+    ctx.lineTo(x + size * 0.15, y - size * 0.2);
+    ctx.lineTo(x + size * 0.1, y + size * 0.2);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawSouvenirIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.2, size * 0.6, size * 0.5);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.3, y - size * 0.2);
+    ctx.lineTo(x - size * 0.15, y - size * 0.4);
+    ctx.lineTo(x + size * 0.15, y - size * 0.4);
+    ctx.lineTo(x + size * 0.3, y - size * 0.2);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.arc(x, y, size * 0.1, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+function drawHotSpringIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.1, size * 0.45, size * 0.25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.arc(x - size * 0.2 + i * size * 0.2, y - size * 0.1 - i * size * 0.1, size * 0.05, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+}
+
+function drawVisitorCenterIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.5);
+    ctx.lineTo(x - size * 0.45, y - size * 0.1);
+    ctx.lineTo(x - size * 0.45, y + size * 0.3);
+    ctx.lineTo(x + size * 0.45, y + size * 0.3);
+    ctx.lineTo(x + size * 0.45, y - size * 0.1);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.2);
+    ctx.lineTo(x, y + size * 0.2);
+    ctx.moveTo(x - size * 0.2, y);
+    ctx.lineTo(x + size * 0.2, y);
+    ctx.stroke();
+}
+
+function drawPavilionIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.5);
+    ctx.lineTo(x - size * 0.4, y - size * 0.15);
+    ctx.lineTo(x + size * 0.4, y - size * 0.15);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.3, y - size * 0.15);
+    ctx.lineTo(x - size * 0.3, y + size * 0.3);
+    ctx.moveTo(x + size * 0.3, y - size * 0.15);
+    ctx.lineTo(x + size * 0.3, y + size * 0.3);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.3, y + size * 0.3);
+    ctx.lineTo(x + size * 0.3, y + size * 0.3);
+    ctx.stroke();
+}
+
+function drawCityIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.25, y - size * 0.35, size * 0.25, size * 0.7);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x, y - size * 0.3, size * 0.25, size * 0.6);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x + size * 0.1, y - size * 0.15, size * 0.15, size * 0.45);
+    ctx.fill();
+}
+
+function drawPandaIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.05, size * 0.25, size * 0.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.arc(x, y - size * 0.15, size * 0.18, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.arc(x - size * 0.15, y - size * 0.25, size * 0.06, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x + size * 0.15, y - size * 0.25, size * 0.06, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function drawMemorialHallIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.1, size * 0.6, size * 0.4);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.4);
+    ctx.lineTo(x - size * 0.3, y - size * 0.1);
+    ctx.lineTo(x + size * 0.3, y - size * 0.1);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawTeaGardenIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.15, size * 0.35, size * 0.12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.ellipse(x - size * 0.15, y - size * 0.05, size * 0.12, size * 0.08, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(x + size * 0.15, y - size * 0.05, size * 0.12, size * 0.08, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(x, y - size * 0.15, size * 0.1, size * 0.07, 0, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function drawBridgeIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.4, y + size * 0.2);
+    ctx.lineTo(x + size * 0.4, y + size * 0.2);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.4, y + size * 0.2);
+    ctx.quadraticCurveTo(x, y - size * 0.2, x + size * 0.4, y + size * 0.2);
+    ctx.stroke();
+}
+
+function drawLeveeIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.35, y + size * 0.2);
+    ctx.lineTo(x + size * 0.35, y - size * 0.2);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.2, y + size * 0.1);
+    ctx.lineTo(x + size * 0.2, y - size * 0.1);
+    ctx.stroke();
+}
+
+function drawTerraCottaIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.12, y - size * 0.35, size * 0.24, size * 0.25);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.arc(x, y - size * 0.45, size * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.25, y - size * 0.1, size * 0.5, size * 0.45);
+    ctx.fill();
+}
+
+function drawHotPotIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.1, size * 0.35, size * 0.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.arc(x, y - size * 0.1, size * 0.25, Math.PI, 0);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.1);
+    ctx.lineTo(x, y + size * 0.25);
+    ctx.stroke();
+}
+
+function drawLamaseryIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.15, size * 0.6, size * 0.5);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.45);
+    ctx.lineTo(x - size * 0.2, y - size * 0.15);
+    ctx.lineTo(x + size * 0.2, y - size * 0.15);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawBundIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.5, y + size * 0.3);
+    ctx.lineTo(x + size * 0.5, y + size * 0.3);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.4, y - size * 0.3, size * 0.25, size * 0.6);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.1, y - size * 0.5, size * 0.3, size * 0.8);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x + size * 0.25, y - size * 0.2, size * 0.2, size * 0.5);
+    ctx.fill();
+}
+
+function drawDisneyIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.arc(x, y, size * 0.25, 0, Math.PI * 2);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.arc(x - size * 0.15, y - size * 0.15, size * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x + size * 0.15, y - size * 0.15, size * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function drawCantonTowerIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.12, y + size * 0.35);
+    ctx.lineTo(x - size * 0.08, y);
+    ctx.quadraticCurveTo(x, y - size * 0.2, x + size * 0.08, y);
+    ctx.lineTo(x + size * 0.12, y + size * 0.35);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawAncestralHallIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.12, size * 0.6, size * 0.45);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.4);
+    ctx.lineTo(x - size * 0.35, y - size * 0.12);
+    ctx.lineTo(x + size * 0.35, y - size * 0.12);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawIslandIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, size * 0.4, size * 0.25, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function drawResortIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.25, y - size * 0.15, size * 0.5, size * 0.5);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.45);
+    ctx.lineTo(x - size * 0.3, y - size * 0.15);
+    ctx.lineTo(x + size * 0.3, y - size * 0.15);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawZooIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.25, size * 0.6, size * 0.55);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.arc(x - size * 0.12, y - size * 0.05, size * 0.1, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x + size * 0.12, y - size * 0.05, size * 0.1, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+function drawAncientTownIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.15, size * 0.25, size * 0.5);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.3, y - size * 0.15);
+    ctx.lineTo(x - size * 0.175, y - size * 0.4);
+    ctx.lineTo(x - size * 0.05, y - size * 0.15);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x, y - size * 0.1, size * 0.3, size * 0.45);
+    ctx.fill();
+}
+
+function drawCanalIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.4, y + size * 0.1);
+    ctx.quadraticCurveTo(x, y - size * 0.1, x + size * 0.4, y + size * 0.1);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.4, y + size * 0.3);
+    ctx.quadraticCurveTo(x, y + size * 0.1, x + size * 0.4, y + size * 0.3);
+    ctx.stroke();
+}
+
+function drawHistoricSiteIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y, size * 0.12, size * 0.35);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x + size * 0.18, y + size * 0.08, size * 0.12, size * 0.27);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.08, y + size * 0.15, size * 0.16, size * 0.2);
+    ctx.fill();
+}
+
+function drawFeilaiFengIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x - size * 0.4, y + size * 0.35);
+    ctx.lineTo(x - size * 0.25, y - size * 0.25);
+    ctx.lineTo(x, y - size * 0.4);
+    ctx.lineTo(x + size * 0.25, y - size * 0.1);
+    ctx.lineTo(x + size * 0.4, y + size * 0.35);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawHuaqingPoolIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + size * 0.1, size * 0.35, size * 0.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.25, y - size * 0.3, size * 0.15, size * 0.3);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x + size * 0.1, y - size * 0.25, size * 0.15, size * 0.25);
+    ctx.fill();
+}
+
+function drawBellTowerIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.12, size * 0.6, size * 0.45);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.45);
+    ctx.lineTo(x - size * 0.3, y - size * 0.12);
+    ctx.lineTo(x + size * 0.3, y - size * 0.12);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawDrumTowerIcon(x, y, size) {
+    ctx.beginPath();
+    ctx.rect(x - size * 0.3, y - size * 0.15, size * 0.6, size * 0.5);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.rect(x - size * 0.22, y - size * 0.35, size * 0.44, size * 0.2);
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y - size * 0.5);
+    ctx.lineTo(x - size * 0.25, y - size * 0.35);
+    ctx.lineTo(x + size * 0.25, y - size * 0.35);
+    ctx.closePath();
+    ctx.fill();
+}
+
 function drawNode(node) {
     const isSelected = selectedNodes.some(n => n.id === node.id);
-    const radius = isSelected ? 22 : 18;
+    const radius = isSelected ? 35 : 28;
     
     ctx.beginPath();
     ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
@@ -145,14 +1064,11 @@ function drawNode(node) {
         ctx.stroke();
     }
     
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 14px Arial';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(node.id, node.x, node.y);
+    drawIcon(node, radius);
     
     ctx.fillStyle = '#333';
     ctx.font = '11px Arial';
+    ctx.textAlign = 'center';
     ctx.fillText(node.name, node.x, node.y + radius + 15);
 }
 
@@ -183,8 +1099,9 @@ function drawShortestPath() {
     for (let i = 0; i < shortestPath.length - 1; i++) {
         const node1 = shortestPath[i];
         const node2 = shortestPath[i + 1];
-        const distance = getDistance(node1, node2);
-        drawDistanceLabel(node1, node2, distance, i);
+        const pixelDistance = getDistance(node1, node2);
+        const scaledDistance = getScaledDistance(pixelDistance, currentMap.mapType);
+        drawDistanceLabel(node1, node2, scaledDistance, i);
     }
 }
 
@@ -219,7 +1136,13 @@ function drawDistanceLabel(node1, node2, distance, index) {
     const offsetY = index % 2 === 0 ? -20 : 20;
     
     ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    const text = distance.toFixed(0);
+    const unit = getDistanceUnit(currentMap.mapType);
+    let text;
+    if (distance < 1) {
+        text = (distance * 1000).toFixed(0) + 'm';
+    } else {
+        text = distance.toFixed(1) + unit;
+    }
     const textWidth = ctx.measureText(text).width + 16;
     
     ctx.fillRect(midX - textWidth / 2, midY + offsetY - 12, textWidth, 24);
@@ -330,8 +1253,16 @@ function updateDistanceMatrix() {
             if (i === j) {
                 html += '<td style="background: #f0f0f0;">-</td>';
             } else {
-                const distance = getDistance(node1, node2);
-                html += `<td>${distance.toFixed(1)}</td>`;
+                const pixelDistance = getDistance(node1, node2);
+                const scaledDistance = getScaledDistance(pixelDistance, currentMap.mapType);
+                const unit = getDistanceUnit(currentMap.mapType);
+                let distanceText;
+                if (scaledDistance < 1) {
+                    distanceText = (scaledDistance * 1000).toFixed(0) + 'm';
+                } else {
+                    distanceText = scaledDistance.toFixed(1) + unit;
+                }
+                html += `<td>${distanceText}</td>`;
             }
         });
         html += '</tr>';
@@ -436,8 +1367,15 @@ function displayResult() {
         }
     }
     
-    const distanceInKm = (shortestDistance / 50).toFixed(2);
-    totalDistanceSpan.textContent = distanceInKm + ' 千米';
+    const scaledDistance = getScaledDistance(shortestDistance, currentMap.mapType);
+    const unit = getDistanceUnit(currentMap.mapType);
+    let distanceText;
+    if (scaledDistance < 1) {
+        distanceText = (scaledDistance * 1000).toFixed(0) + ' 米';
+    } else {
+        distanceText = scaledDistance.toFixed(2) + ' ' + unit;
+    }
+    totalDistanceSpan.textContent = distanceText;
 }
 
 function resetSelection() {
